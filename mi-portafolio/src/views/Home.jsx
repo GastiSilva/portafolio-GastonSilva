@@ -29,13 +29,13 @@ export default function Home() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
             to="/proyectos"
-            className="rounded-md bg-pitch-600 px-6 py-2.5 font-medium text-white transition hover:bg-pitch-700"
+            className="rounded-md bg-pitch-600 px-6 py-2.5 font-medium text-white shadow-lg shadow-pitch-600/25 transition hover:bg-pitch-700 hover:shadow-pitch-500/40"
           >
             {t('home.ctaProjects')}
           </Link>
           <Link
             to="/contacto"
-            className="rounded-md border border-slate-300 px-6 py-2.5 font-medium text-slate-700 transition hover:border-pitch-500 hover:text-pitch-600 dark:border-ink-800 dark:text-slate-200 dark:hover:text-pitch-400"
+            className="btn-outline rounded-md px-6 py-2.5 font-medium"
           >
             {t('home.ctaContact')}
           </Link>

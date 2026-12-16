@@ -24,7 +24,7 @@ export default function NavBar() {
     }`
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur dark:border-ink-800 dark:bg-ink-950/80">
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/75 backdrop-blur-md dark:border-white/10 dark:bg-ink-950/70">
       <nav className="container mx-auto flex items-center justify-between px-4 py-3">
         <NavLink to="/" className="font-display text-lg font-bold text-slate-900 dark:text-white">
           Gastón Silva
@@ -41,7 +41,7 @@ export default function NavBar() {
         <div className="flex items-center gap-2">
           <button
             onClick={toggleLang}
-            className="rounded-md border border-slate-300 px-2 py-1 text-xs font-semibold text-slate-600 transition hover:border-pitch-500 hover:text-pitch-600 dark:border-ink-800 dark:text-slate-300 dark:hover:text-pitch-400"
+            className="rounded-md btn-outline px-2 py-1 text-xs font-semibold"
             aria-label="Toggle language"
           >
             {lang === 'es' ? 'EN' : 'ES'}
@@ -50,7 +50,7 @@ export default function NavBar() {
           <button
             onClick={toggleTheme}
             title={theme === 'dark' ? t('nav.themeToLight') : t('nav.themeToDark')}
-            className="rounded-md border border-slate-300 p-1.5 text-slate-600 transition hover:border-pitch-500 hover:text-pitch-600 dark:border-ink-800 dark:text-slate-300 dark:hover:text-pitch-400"
+            className="btn-outline rounded-md p-1.5"
             aria-label="Toggle theme"
           >
             {theme === 'dark' ? <FiSun className="h-4 w-4" /> : <FiMoon className="h-4 w-4" />}
@@ -58,7 +58,7 @@ export default function NavBar() {
 
           <button
             onClick={() => setOpen((prev) => !prev)}
-            className="rounded-md border border-slate-300 p-1.5 text-slate-600 dark:border-ink-800 dark:text-slate-300 md:hidden"
+            className="btn-outline rounded-md p-1.5 md:hidden"
             aria-label="Toggle menu"
           >
             {open ? <FiX className="h-4 w-4" /> : <FiMenu className="h-4 w-4" />}
@@ -67,7 +67,7 @@ export default function NavBar() {
       </nav>
 
       {open && (
-        <div className="border-t border-slate-200 px-4 py-3 dark:border-ink-800 md:hidden">
+        <div className="border-t border-slate-200 px-4 py-3 dark:border-white/10 md:hidden">
           <div className="flex flex-col gap-3">
             {links.map((link) => (
               <NavLink

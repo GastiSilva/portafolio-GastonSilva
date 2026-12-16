@@ -42,7 +42,7 @@ export default function SobreMi() {
             return (
               <div
                 key={cat}
-                className={`rounded-xl border border-slate-200 p-4 dark:border-ink-800 ${
+                className={`panel p-4 ${
                   cat === 'languages' ? 'sm:col-span-2' : ''
                 }`}
               >
@@ -51,7 +51,7 @@ export default function SobreMi() {
                   {category.items.map((item) => (
                     <li
                       key={item}
-                      className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-600 dark:bg-ink-800 dark:text-slate-300"
+                      className="chip"
                     >
                       {item}
                     </li>
@@ -65,7 +65,7 @@ export default function SobreMi() {
         <h3 className="mt-10 font-display text-xl font-bold text-slate-900 dark:text-white">
           {t('about.experienceTitle')}
         </h3>
-        <div className="mt-4 rounded-xl border border-slate-200 p-5 dark:border-ink-800">
+        <div className="panel mt-4 p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h4 className="font-display text-lg font-bold text-slate-900 dark:text-white">{experience.role}</h4>
             <span className="text-xs font-semibold uppercase tracking-wide text-pitch-600 dark:text-pitch-400">
@@ -74,9 +74,9 @@ export default function SobreMi() {
           </div>
           <p className="text-sm text-slate-500 dark:text-slate-400">{experience.company}</p>
 
-          <div className="mt-5 flex flex-col gap-5">
+          <div className="mt-5 flex flex-col divide-y divide-slate-200 dark:divide-white/10">
             {experience.projects.map((project) => (
-              <div key={project.name}>
+              <div key={project.name} className="py-5 first:pt-0 last:pb-0">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <h5 className="font-semibold text-slate-900 dark:text-white">{project.name}</h5>
                   {project.tag && (
@@ -102,7 +102,7 @@ export default function SobreMi() {
         <h3 className="mt-10 font-display text-xl font-bold text-slate-900 dark:text-white">
           {t('about.timelineTitle')}
         </h3>
-        <div className="mt-4 rounded-xl border border-slate-200 p-5 dark:border-ink-800">
+        <div className="panel mt-4 p-5">
           <div className="flex flex-col gap-6 border-l-2 border-pitch-500/30 pl-6">
             {timeline.map((entry) => (
               <div key={entry.title} className="relative">

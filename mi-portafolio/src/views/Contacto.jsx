@@ -43,7 +43,7 @@ export default function Contacto() {
                 href={link.href}
                 target={link.key !== 'email' ? '_blank' : undefined}
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 rounded-xl border border-slate-200 p-4 text-left transition hover:border-pitch-500 hover:bg-pitch-50 dark:border-ink-800 dark:hover:bg-pitch-500/10"
+                className="panel panel-interactive flex items-center gap-4 p-4 text-left"
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-pitch-600 text-white">
                   <Icon className="h-5 w-5" />

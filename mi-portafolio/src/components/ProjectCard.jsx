@@ -8,7 +8,7 @@ export default function ProjectCard({ project }) {
   const isLive = project.status === 'live'
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-lg dark:border-ink-800 dark:bg-ink-900">
+    <div className="panel panel-interactive flex flex-col overflow-hidden rounded-2xl">
       <div className="relative flex items-center justify-between bg-gradient-to-br from-pitch-600 to-ink-900 px-5 py-4">
         <span className="font-display text-3xl font-bold text-white/25">{project.number}</span>
         <span
@@ -49,7 +49,7 @@ export default function ProjectCard({ project }) {
           {project.stack.map((tech) => (
             <span
               key={tech}
-              className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-600 dark:bg-ink-800 dark:text-slate-300"
+              className="chip"
             >
               {tech}
             </span>
@@ -63,7 +63,7 @@ export default function ProjectCard({ project }) {
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-pitch-500 hover:text-pitch-600 dark:border-ink-800 dark:text-slate-200 dark:hover:text-pitch-400"
+                className="btn-outline inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium"
               >
                 <FiGithub className="h-4 w-4" /> {t('projects.viewFrontRepo')}
               </a>
@@ -71,7 +71,7 @@ export default function ProjectCard({ project }) {
                 href={project.repoBackUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-pitch-500 hover:text-pitch-600 dark:border-ink-800 dark:text-slate-200 dark:hover:text-pitch-400"
+                className="btn-outline inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium"
               >
                 <FiGithub className="h-4 w-4" /> {t('projects.viewBackRepo')}
               </a>
@@ -81,7 +81,7 @@ export default function ProjectCard({ project }) {
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-pitch-500 hover:text-pitch-600 dark:border-ink-800 dark:text-slate-200 dark:hover:text-pitch-400"
+              className="btn-outline inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium"
             >
               <FiGithub className="h-4 w-4" /> {t('projects.viewRepo')}
             </a>

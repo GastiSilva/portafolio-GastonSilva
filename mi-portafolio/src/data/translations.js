@@ -59,6 +59,17 @@ export const translations = {
             ],
           },
           {
+            name: 'Sistema de Pañol — Dirección de Telecomunicaciones y Conectividad',
+            tag: 'Nov – Dic 2026 · Tech Lead de un equipo de 4 desarrolladores',
+            bullets: [
+              'Web app (FastAPI + PostgreSQL + Vue 3/Quasar) que controla herramientas, materiales y equipos de red: cada retiro y devolución lo firma el técnico con su PIN, para cortar pérdidas y compras innecesarias.',
+              'Hice el relevamiento con los usuarios, escribí el documento de reglas de negocio del equipo y diseñé el DER completo (3 versiones, 17+ iteraciones): auditoría inmutable con triggers y cadena de hashes HMAC, control de concurrencia y stock que solo cambia por movimientos.',
+              'Desarrollé de punta a punta el módulo de Catálogo e Inventario: ~30 pantallas, importación desde Excel, facturas en AWS S3 y ~75 tests de integración.',
+              'Lectura automática de facturas: extrae los renglones de PDFs y fotos con OCR local (RapidOCR + ONNX Runtime, sin servicios externos) y los cruza con el catálogo para que nunca quede con duplicados.',
+              'Diseñé junto al personal del pañol el sistema de codificación del inventario: código por unidad o por producto según la trazabilidad que necesita cada tipo (cada taladro y cada switch tienen el suyo; los tornillos comparten uno), impreso con un generador propio de Code 128.',
+            ],
+          },
+          {
             name: 'Sistema de Gestión de Trabajadores Municipales (MBTA) y Portal de Comunicaciones',
             tag: 'En paralelo',
             bullets: [
@@ -188,6 +199,17 @@ export const translations = {
               'Built the entire security layer: user, role and work-group management, permissions for external applications, and fine-grained control for sharing layers and layer groups.',
               'Before they turn into incidents: I eliminated an N+1 pattern on heavy geographic datasets and proactively found security vulnerabilities nobody had reported.',
               'Added an accessibility mode designed for senior citizens and export to Excel/CSV/KML/GeoJSON.',
+            ],
+          },
+          {
+            name: 'Tool Store Management System — Telecommunications & Connectivity Directorate',
+            tag: 'Nov – Dec 2026 · Tech Lead of a 4-developer team',
+            bullets: [
+              'Web app (FastAPI + PostgreSQL + Vue 3/Quasar) that tracks tools, materials and network equipment: every check-out and return is signed by the technician with their PIN, to stop losses and unnecessary purchases.',
+              'Ran the requirements survey with the users, wrote the business rules document the team works from, and designed the full ERD (3 major versions, 17+ iterations): immutable audit log with triggers and an HMAC hash chain, concurrency control, and stock that only changes through movements.',
+              'Built the Catalog & Inventory module end to end: ~30 screens, Excel import, invoices stored on AWS S3 and ~75 integration tests.',
+              'Automatic invoice reading: extracts line items from PDFs and photos with local OCR (RapidOCR + ONNX Runtime, no external services) and matches them against the catalog so it never ends up with duplicates.',
+              'Designed the inventory coding system together with the tool store staff: one code per unit or per product depending on how much traceability each item type needs (every drill and switch gets its own; screws share one), printed with a custom Code 128 generator.',
             ],
           },
           {

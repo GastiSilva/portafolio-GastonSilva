@@ -15,7 +15,7 @@ export default function Proyectos() {
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-slate-600 dark:text-slate-400">{t('projects.subtitle')}</p>
 
-          <div className="mx-auto mt-5 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/60 px-3 py-1.5 text-sm text-slate-600 backdrop-blur dark:border-ink-800 dark:bg-ink-900/60 dark:text-slate-300">
+          <div className="mx-auto mt-5 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-3 py-1.5 text-sm text-slate-600 backdrop-blur-md dark:border-white/[0.13] dark:bg-ink-950/65 dark:text-slate-300">
             <img
               src={`${import.meta.env.BASE_URL}brand/mokkdev-logo.png`}
               alt="MokkDev"
