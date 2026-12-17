@@ -1,9 +1,26 @@
-import { FiDownload } from 'react-icons/fi'
+import { Link } from 'react-router-dom'
+import { FiArrowRight, FiDownload } from 'react-icons/fi'
 import MainLayout from '../layouts/MainLayout'
+import ProjectGallery from '../components/ProjectGallery'
 import { useLanguage } from '../context/LanguageContext'
 import { cvUrl } from '../data/cv'
+import { experienceImages } from '../data/experience'
 
-const skillCategories = ['backend', 'frontend', 'gis', 'databases', 'infra', 'architecture', 'languages']
+const skillCategories = ['backend', 'frontend', 'gis', 'databases', 'ai', 'infra', 'architecture', 'languages']
+
+function BulletList({ items, className = '' }) {
+  if (!items?.length) return null
+  return (
+    <ul className={`flex flex-col gap-1.5 ${className}`}>
+      {items.map((bullet) => (
+        <li key={bullet} className="flex gap-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-pitch-500" />
+          {bullet}
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 export default function SobreMi() {
   const { t, lang } = useLanguage()
@@ -40,12 +57,7 @@ export default function SobreMi() {
           {skillCategories.map((cat) => {
             const category = t(`about.skills.${cat}`)
             return (
-              <div
-                key={cat}
-                className={`panel p-4 ${
-                  cat === 'languages' ? 'sm:col-span-2' : ''
-                }`}
-              >
+              <div key={cat} className="panel p-4">
                 <h4 className="text-sm font-semibold text-pitch-600 dark:text-pitch-400">{category.title}</h4>
                 <ul className="mt-2 flex flex-wrap gap-1.5">
                   {category.items.map((item) => (
@@ -76,28 +88,39 @@ export default function SobreMi() {
 
           <div className="mt-5 flex flex-col divide-y divide-slate-200 dark:divide-white/10">
             {experience.projects.map((project) => (
-              <div key={project.name} className="py-5 first:pt-0 last:pb-0">
+              <div key={project.id} className="py-5 first:pt-0 last:pb-0">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <h5 className="font-semibold text-slate-900 dark:text-white">{project.name}</h5>
                   {project.tag && (
                     <span className="text-xs italic text-pitch-600 dark:text-pitch-400">{project.tag}</span>
                   )}
                 </div>
-                <ul className="mt-2 flex flex-col gap-1.5">
-                  {project.bullets.map((bullet) => (
-                    <li
-                      key={bullet}
-                      className="flex gap-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300"
-                    >
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-pitch-500" />
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
+                {project.summary && (
+                  <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-200">{project.summary}</p>
+                )}
+                <BulletList items={project.bullets} className="mt-2" />
+                {experienceImages[project.id]?.length > 0 && (
+                  <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 dark:border-white/10">
+                    <ProjectGallery
+                      images={experienceImages[project.id].map((src) => `${import.meta.env.BASE_URL}${src}`)}
+                      alt={project.name}
+                    />
+                  </div>
+                )}
               </div>
             ))}
           </div>
         </div>
+
+        <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
+          {t('about.personalProjectsCta')}{' '}
+          <Link
+            to="/proyectos"
+            className="inline-flex items-center gap-1 font-medium text-pitch-600 hover:underline dark:text-pitch-400"
+          >
+            {t('about.personalProjectsLink')} <FiArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </p>
 
         <h3 className="mt-10 font-display text-xl font-bold text-slate-900 dark:text-white">
           {t('about.timelineTitle')}

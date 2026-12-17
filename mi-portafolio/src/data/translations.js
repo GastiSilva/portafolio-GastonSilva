@@ -11,7 +11,7 @@ export const translations = {
     home: {
       greeting: 'Hola, soy',
       name: 'Gastón Silva',
-      role: 'Full Stack Developer · Analista de Sistemas',
+      role: 'Full Stack Developer · Tech Lead',
       location: 'Córdoba, Argentina',
       tagline:
         'Construyo productos de punta a punta: del modelo de datos a la interfaz que usa la gente. Me obsesiona tanto aprender tecnología nueva como seguir una buena remontada en la última fecha.',
@@ -26,14 +26,15 @@ export const translations = {
         'Soy Full Stack Developer y Analista de Sistemas, con el backend como mi principal fortaleza. Actualmente soy Tech Lead de un equipo de 3 personas en el sector público, liderando el desarrollo de una plataforma geoespacial (GIS) para la Municipalidad de Córdoba.',
         'Lo que más disfruto de mi trabajo no es solo entregar features, sino encontrar el problema antes de que explote: esa vulnerabilidad que nadie reportó, el cuello de botella que iba a tirar abajo un sistema en producción, o ese bug fantasma que nadie más encontraba.',
         'Fuera del horario laboral sigo en la misma sintonía por puro gusto. Diseño y despliego proyectos de punta a punta, como un ERP completo para la industria alimenticia, o me dedico a migrar sistemas legacy enteros a arquitecturas modernas sin cortar el servicio un solo día.',
-        'Y cuando apago la pantalla, el fútbol, Star Wars y Marvel ocupan el resto de mi cabeza.',
+        'Y cuando apago la pantalla, el resto de mi cabeza lo ocupan el fútbol, Star Wars, Marvel y mis gatas: Malta, Niza y Moka, que ya no está pero sigue paseando conmigo. Las tres andan dando vueltas al pie de este sitio.',
       ],
       skillsTitle: 'Stack técnico',
       skills: {
         backend: { title: 'Backend', items: ['Python (FastAPI)', 'Node.js (Express)', 'PHP (Laravel)'] },
         frontend: { title: 'Frontend', items: ['React', 'Vue.js (Quasar)', 'TypeScript'] },
-        gis: { title: 'GIS', items: ['GeoServer', 'PostGIS', 'QGIS', 'Leaflet / Mapbox / OpenLayers'] },
-        databases: { title: 'Bases de datos', items: ['PostgreSQL', 'SQL Server', 'Firebase / Firestore'] },
+        gis: { title: 'GIS', items: ['GeoServer', 'PostGIS', 'QGIS', 'Leaflet / Mapbox / OpenLayers', 'OSRM'] },
+        databases: { title: 'Bases de datos', items: ['PostgreSQL', 'SQL Server', 'Firebase / Firestore', 'Alembic (migraciones)'] },
+        ai: { title: 'IA', items: ['LLMs (Groq, Gemini)', 'Whisper (voz a texto)'] },
         infra: { title: 'Infraestructura', items: ['Docker', 'Linux (Ubuntu)', 'Git', 'GitHub'] },
         architecture: {
           title: 'Arquitectura y prácticas',
@@ -41,24 +42,32 @@ export const translations = {
         },
         languages: { title: 'Idiomas', items: ['Español (nativo)', 'Inglés (B1)'] },
       },
-      experienceTitle: 'Experiencia',
+      experienceTitle: 'Experiencia laboral',
+      personalProjectsCta: 'Lo que hago por gusto, fuera del trabajo, está en',
+      personalProjectsLink: 'Proyectos personales',
       experience: {
         role: 'Programador Fullstack → Tech Lead',
         company: 'Municipalidad de Córdoba — Secretaría de Ciudad Inteligente y Transformación Digital',
         period: '2024 — Actualidad',
         projects: [
           {
+            id: 'geoportal',
             name: 'Geoportal Municipal',
-            tag: 'Proyecto actual · Tech Lead de un equipo de 3 desarrolladores',
+            tag: "Proyecto actual · Tech Lead de un equipo de 3 desarrolladores",
+            summary:
+              "Lo diseñé y lidero desde cero (Python/FastAPI + Vue 3/Quasar + PostGIS/GeoServer): hoy son 190+ capas publicadas y 237 endpoints REST en 29 módulos, usados por distintas áreas del gobierno y por vecinos desde el celular.",
             bullets: [
-              'Lo diseñé y lideré desde cero (Python/FastAPI + Vue 3/Quasar): hoy son 190+ capas publicadas y 103 endpoints REST en 14 módulos, usados por distintas áreas del gobierno.',
-              'Diseñé el DER de la base de datos en solitario e implementé el sistema de migraciones con Alembic sobre el entorno productivo.',
-              'Construí todo el esquema de seguridad: gestión de usuarios, roles y grupos de trabajo, permisos para aplicaciones externas, y control fino para compartir capas y grupos de capas.',
-              'Antes de que se conviertan en incidentes: eliminé un patrón N+1 en datasets geográficos pesados y detecté por iniciativa propia vulnerabilidades de seguridad que nadie había reportado.',
-              'Sumé un modo de accesibilidad pensado para adultos mayores y exportación a Excel/CSV/KML/GeoJSON.',
+              "Buscador en lenguaje natural con IA: el vecino escribe o dicta lo que necesita (\"barberías en Alberdi\") y el mapa le muestra la capa, el filtro y la ubicación. El modelo solo interpreta y el backend valida todo contra el catálogo real, así que una alucinación nunca llega al mapa. Corre sobre cuentas gratuitas (Groq + Gemini), con búsqueda por voz y una pantalla para \"enseñarle\" respuestas.",
+              "Editor colaborativo de trazas: cada área dibuja y corrige sus datos sobre el mapa sin tocar el dato oficial. Los cambios pasan por una bandeja de revisión y se publican recién cuando alguien los aprueba, con historial completo para volver atrás y control de ediciones simultáneas.",
+              "Diseñé el DER de la base de datos en solitario e implementé el sistema de migraciones con Alembic sobre el entorno productivo.",
+              "Construí todo el esquema de seguridad: gestión de usuarios, roles y grupos de trabajo, permisos para aplicaciones externas y control fino para compartir capas y grupos de capas. Además, el servidor de mapas (GeoServer) quedó detrás del backend, sin exposición directa al público.",
+              "Antes de que se conviertan en incidentes: eliminé un patrón N+1 en datasets geográficos pesados y detecté por iniciativa propia vulnerabilidades de seguridad que nadie había reportado.",
+              "Ruteo propio sobre OSRM y recorrido en vivo para el operativo de la visita papal, pensado para seguirlo desde el celular.",
+              "Sumé un modo de accesibilidad pensado para adultos mayores y exportación a Excel/CSV/KML/GeoJSON.",
             ],
           },
           {
+            id: 'panol',
             name: 'Sistema de Pañol — Dirección de Telecomunicaciones y Conectividad',
             tag: 'Nov – Dic 2026 · Tech Lead de un equipo de 4 desarrolladores',
             bullets: [
@@ -70,6 +79,7 @@ export const translations = {
             ],
           },
           {
+            id: 'mbta',
             name: 'Sistema de Gestión de Trabajadores Municipales (MBTA) y Portal de Comunicaciones',
             tag: 'En paralelo',
             bullets: [
@@ -78,6 +88,7 @@ export const translations = {
             ],
           },
           {
+            id: 'compras',
             name: 'Sistema de Compras Electrónicas',
             tag: null,
             bullets: [
@@ -104,8 +115,8 @@ export const translations = {
       ],
     },
     projects: {
-      title: 'Proyectos',
-      subtitle: 'Tres proyectos reales, de un sistema de gestión para un negocio a un par de apps que nacieron para resolver algo con amigos.',
+      title: 'Proyectos personales',
+      subtitle: 'Lo que construyo fuera del trabajo, por gusto: de un sistema de gestión para un negocio real a un par de apps que nacieron para resolver algo con amigos. Mi experiencia laboral está en Sobre mí.',
       brandLabel: 'Desarrollados bajo mi marca freelance',
       viewRepo: 'Ver repo',
       viewFrontRepo: 'Repo frontend',
@@ -154,7 +165,7 @@ export const translations = {
     home: {
       greeting: "Hi, I'm",
       name: 'Gastón Silva',
-      role: 'Full Stack Developer · Systems Analyst',
+      role: 'Full Stack Developer · Tech Lead',
       location: 'Córdoba, Argentina',
       tagline:
         "I build products end to end: from the data model to the interface people actually use. I'm as obsessed with learning new tech as I am with a good last-minute comeback.",
@@ -169,14 +180,15 @@ export const translations = {
         "I'm a Full Stack Developer and Systems Analyst, with backend as my main strength. I'm currently Tech Lead of a team of 3 in the public sector, leading the development of a geospatial (GIS) platform for the Municipality of Córdoba.",
         "What I enjoy most about my job isn't just shipping features — it's finding the problem before it blows up: the vulnerability nobody reported, the bottleneck that would've taken down a production system, or the ghost bug nobody else could find.",
         'Outside working hours I stay in the same groove, just for fun. I design and deploy projects end to end, like a complete ERP for the food industry, or dive into migrating entire legacy systems to modern architectures without cutting the service for a single day.',
-        'And when I turn off the screen, football, Star Wars and Marvel take up the rest of my head.',
+        'And when I turn off the screen, the rest of my head belongs to football, Star Wars, Marvel and my cats: Malta, Niza and Moka, who is no longer here but still walks with me. All three are wandering around the bottom of this site.',
       ],
       skillsTitle: 'Tech stack',
       skills: {
         backend: { title: 'Backend', items: ['Python (FastAPI)', 'Node.js (Express)', 'PHP (Laravel)'] },
         frontend: { title: 'Frontend', items: ['React', 'Vue.js (Quasar)', 'TypeScript'] },
-        gis: { title: 'GIS', items: ['GeoServer', 'PostGIS', 'QGIS', 'Leaflet / Mapbox / OpenLayers'] },
-        databases: { title: 'Databases', items: ['PostgreSQL', 'SQL Server', 'Firebase / Firestore'] },
+        gis: { title: 'GIS', items: ['GeoServer', 'PostGIS', 'QGIS', 'Leaflet / Mapbox / OpenLayers', 'OSRM'] },
+        databases: { title: 'Databases', items: ['PostgreSQL', 'SQL Server', 'Firebase / Firestore', 'Alembic (migrations)'] },
+        ai: { title: 'AI', items: ['LLMs (Groq, Gemini)', 'Whisper (speech to text)'] },
         infra: { title: 'Infrastructure', items: ['Docker', 'Linux (Ubuntu)', 'Git', 'GitHub'] },
         architecture: {
           title: 'Architecture & practices',
@@ -184,24 +196,32 @@ export const translations = {
         },
         languages: { title: 'Languages', items: ['Spanish (native)', 'English (B1)'] },
       },
-      experienceTitle: 'Experience',
+      experienceTitle: 'Work experience',
+      personalProjectsCta: 'What I build for fun, outside work, is in',
+      personalProjectsLink: 'Personal projects',
       experience: {
         role: 'Fullstack Developer → Tech Lead',
         company: 'Municipality of Córdoba — Secretariat of Smart City & Digital Transformation',
         period: '2024 — Present',
         projects: [
           {
+            id: 'geoportal',
             name: 'Municipal Geoportal',
-            tag: 'Current project · Tech Lead of a 3-developer team',
+            tag: "Current project · Tech Lead of a 3-developer team",
+            summary:
+              "I designed it from scratch and lead it (Python/FastAPI + Vue 3/Quasar + PostGIS/GeoServer): today it's 190+ published layers and 237 REST endpoints across 29 modules, used by multiple government areas and by citizens on their phones.",
             bullets: [
-              "I designed and led it from scratch (Python/FastAPI + Vue 3/Quasar): today it's 190+ published layers and 103 REST endpoints across 14 modules, used by multiple government areas.",
-              'Designed the database ERD on my own and implemented the migrations system with Alembic on the production environment.',
-              'Built the entire security layer: user, role and work-group management, permissions for external applications, and fine-grained control for sharing layers and layer groups.',
-              'Before they turn into incidents: I eliminated an N+1 pattern on heavy geographic datasets and proactively found security vulnerabilities nobody had reported.',
-              'Added an accessibility mode designed for senior citizens and export to Excel/CSV/KML/GeoJSON.',
+              "Natural-language search with AI: citizens type or say what they need (\"barbershops in Alberdi\") and the map shows them the right layer, filter and location. The model only interprets and the backend validates everything against the real catalog, so a hallucination never reaches the map. Runs on free tiers (Groq + Gemini), with voice search and an admin screen to \"teach\" it answers.",
+              "Collaborative trace editor: each department draws and fixes its data on the map without touching the official data. Changes go through a review inbox and are published only once someone approves them, with full history to roll back and control over simultaneous edits.",
+              "Designed the database ERD on my own and implemented the migrations system with Alembic on the production environment.",
+              "Built the entire security layer: user, role and work-group management, permissions for external applications, and fine-grained control for sharing layers and layer groups. The map server (GeoServer) also sits behind the backend, never exposed directly to the public.",
+              "Before they turn into incidents: I eliminated an N+1 pattern on heavy geographic datasets and proactively found security vulnerabilities nobody had reported.",
+              "Custom routing on OSRM and a live route for the papal visit operation, built to follow from a phone.",
+              "Added an accessibility mode designed for senior citizens and export to Excel/CSV/KML/GeoJSON.",
             ],
           },
           {
+            id: 'panol',
             name: 'Tool Store Management System — Telecommunications & Connectivity Directorate',
             tag: 'Nov – Dec 2026 · Tech Lead of a 4-developer team',
             bullets: [
@@ -213,6 +233,7 @@ export const translations = {
             ],
           },
           {
+            id: 'mbta',
             name: 'Municipal Workers Management System (MBTA) & Communications Portal',
             tag: 'In parallel',
             bullets: [
@@ -221,6 +242,7 @@ export const translations = {
             ],
           },
           {
+            id: 'compras',
             name: 'Electronic Procurement System',
             tag: null,
             bullets: [
@@ -247,8 +269,8 @@ export const translations = {
       ],
     },
     projects: {
-      title: 'Projects',
-      subtitle: 'Three real projects, from a management system for a business to a couple of apps born to solve something with friends.',
+      title: 'Personal projects',
+      subtitle: 'What I build outside work, just for fun: from a management system for a real business to a couple of apps born to solve something with friends. My work experience is in About.',
       brandLabel: 'Built under my freelance brand',
       viewRepo: 'View repo',
       viewFrontRepo: 'Frontend repo',
